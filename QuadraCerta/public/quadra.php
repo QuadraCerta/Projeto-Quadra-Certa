@@ -21,6 +21,10 @@ $foto = urlFoto($quadra['foto_url']);
 $linkMapa = 'https://www.google.com/maps/search/?api=1&query='
     . urlencode($quadra['endereco'] . ', ' . $quadra['bairro'] . ', ' . $quadra['cidade']);
 
+// ===== Parte 8 (Gabriel): quem é o dono da quadra =====
+$ehDono = ehDonoDaQuadra($quadra);
+// ===== Fim da Parte 8 =====
+
 $titulo = $quadra['nome'];
 $pagina = 'quadra';
 require __DIR__ . '/topo.php';
@@ -45,6 +49,20 @@ require __DIR__ . '/topo.php';
             <span class="chip-info">🎟️ <?= e($quadra['tipo_acesso']) ?></span>
             <span class="chip-info">🕒 <?= e(formatarHora($quadra['horario_abertura'])) ?> às <?= e(formatarHora($quadra['horario_fechamento'])) ?></span>
         </div>
+
+        <!-- ===== Parte 8 (Gabriel): botões de editar e excluir ===== -->
+        <?php if ($ehDono): ?>
+            <div class="acoes-dono">
+                <a class="btn btn-claro" href="<?= url('quadra_editar.php?id=' . $quadra['id']) ?>">✏️ Editar quadra</a>
+                <form action="<?= url('acao.php?r=quadras') ?>" method="post"
+                      data-confirmar="Excluir esta quadra? Isso apaga também os horários e jogos dela.">
+                    <input type="hidden" name="acao" value="excluir">
+                    <input type="hidden" name="id" value="<?= (int) $quadra['id'] ?>">
+                    <button class="btn btn-perigo" type="submit">🗑️ Excluir</button>
+                </form>
+            </div>
+        <?php endif; ?>
+        <!-- ===== Fim da Parte 8 ===== -->
 
         <div class="caixa-descricao">
             <p><strong>📍 <?= e($quadra['endereco']) ?></strong></p>

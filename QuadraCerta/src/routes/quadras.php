@@ -36,4 +36,56 @@ if ($acao === 'cadastrar') {
     redirecionar('quadra.php?id=' . $id);
 }
 
+// ===== Parte 8 (Gabriel): editar e excluir =====
+if ($acao === 'editar' || $acao === 'excluir') {
+    $id = (int) ($_POST['id'] ?? 0);
+    $quadra = buscarQuadraPorId($id);
+
+    if (!$quadra) {
+        mensagem('erro', 'Quadra não encontrada.');
+        redirecionar('index.php');
+    }
+
+    if (!ehDonoDaQuadra($quadra)) {
+        mensagem('erro', 'Só quem cadastrou a quadra pode editar ou excluir.');
+        redirecionar('quadra.php?id=' . $id);
+    }
+
+    if ($acao === 'editar') {
+        $erros = validarQuadra($_POST);
+        $foto = null;
+
+        if (count($erros) === 0) {
+            [$foto, $erroFoto] = salvarFoto($_FILES['foto'] ?? null);
+            if ($erroFoto) {
+                $erros[] = $erroFoto;
+            }
+        }
+
+        if (count($erros) > 0) {
+            guardarAntigo($_POST);
+            mensagem('erro', $erros);
+            redirecionar('quadra_editar.php?id=' . $id);
+        }
+
+        atualizarQuadra($id, $_POST, $foto);
+
+        // se mandou foto nova, apaga a antiga da pasta
+        if ($foto) {
+            apagarArquivoFoto($quadra['foto_url']);
+        }
+
+        mensagem('sucesso', 'Quadra atualizada!');
+        redirecionar('quadra.php?id=' . $id);
+    }
+
+    if ($acao === 'excluir') {
+        excluirQuadra($id);
+        apagarArquivoFoto($quadra['foto_url']);
+
+        mensagem('sucesso', 'Quadra excluída.');
+        redirecionar('index.php');
+    }
+}
+
 redirecionar('index.php');

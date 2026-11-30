@@ -121,3 +121,59 @@ function cadastrarQuadra($dados, $foto, $criadoPor) {
     return $pdo->lastInsertId();
 }
 
+// ===== Parte 8 (Gabriel): Editar e excluir quadra =====
+
+// Só quem cadastrou a quadra pode editar ou excluir
+function ehDonoDaQuadra($quadra) {
+    return isset($_SESSION['usuario_id'])
+        && !empty($quadra['criado_por'])
+        && $quadra['criado_por'] == $_SESSION['usuario_id'];
+}
+
+// Atualiza a quadra. Se $foto for null, mantém a foto que já estava.
+function atualizarQuadra($id, $dados, $foto) {
+    $pdo = conectar();
+
+    $campos = "nome = ?, esporte = ?, endereco = ?, bairro = ?, cidade = ?,
+               tipo_acesso = ?, horario_abertura = ?, horario_fechamento = ?, descricao = ?";
+    $params = [
+        trim($dados['nome']),
+        trim($dados['esporte']),
+        trim($dados['endereco']),
+        trim($dados['bairro']),
+        trim($dados['cidade']),
+        $dados['tipo_acesso'],
+        $dados['horario_abertura'],
+        $dados['horario_fechamento'],
+        vazioParaNulo($dados['descricao'] ?? ''),
+    ];
+
+    if ($foto) {
+        $campos .= ", foto_url = ?";
+        $params[] = $foto;
+    }
+
+    $params[] = $id;
+
+    $consulta = $pdo->prepare("UPDATE quadras SET $campos WHERE id = ?");
+    $consulta->execute($params);
+}
+
+// Apaga a quadra (os horários e jogos dela somem junto, por causa do ON DELETE CASCADE)
+function excluirQuadra($id) {
+    $pdo = conectar();
+    $consulta = $pdo->prepare("DELETE FROM quadras WHERE id = ?");
+    $consulta->execute([$id]);
+}
+
+// Apaga o arquivo da foto da pasta (só se for foto enviada pelo site)
+function apagarArquivoFoto($foto) {
+    if (empty($foto) || strpos($foto, 'img/quadras/') !== 0) {
+        return;
+    }
+
+    $arquivo = __DIR__ . '/../../public/' . $foto;
+    if (file_exists($arquivo)) {
+        unlink($arquivo);
+    }
+}
