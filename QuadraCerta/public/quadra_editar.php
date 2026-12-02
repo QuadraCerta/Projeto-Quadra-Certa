@@ -4,6 +4,8 @@
 // Só o dono da quadra consegue abrir esta página.
 // ==========================================
 require_once __DIR__ . '/../src/config/config.php';
+require_once __DIR__ . '/../src/middlewares/auth.php';  // Parte 6 (Rian)
+exigirLogin();                                           // Parte 6 (Rian)
 require_once __DIR__ . '/../src/controllers/quadra.php';
 
 $id = (int) pegarGet('id');

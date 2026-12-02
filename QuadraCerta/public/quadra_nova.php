@@ -3,6 +3,8 @@
 // Gabriel - Parte 7: Tela de cadastrar quadra
 // ==========================================
 require_once __DIR__ . '/../src/config/config.php';
+require_once __DIR__ . '/../src/middlewares/auth.php';  // Parte 6 (Rian)
+exigirLogin();                                           // Parte 6 (Rian)
 
 $antigo = pegarAntigo();
 
