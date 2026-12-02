@@ -1,0 +1,720 @@
+/* ==========================================
+   Luan - Parte 12: Layout responsivo e telas
+   Visual inspirado no YouTube: cabeçalho fixo, menu lateral,
+   "abas" de esporte e cartões em grade.
+   Funciona no computador, no tablet e no celular.
+   ========================================== */
+
+/* ---------- Cores e medidas (mude aqui para mudar o site todo) ---------- */
+:root {
+    color-scheme: light dark;
+    --fundo: #ffffff;
+    --fundo-2: #f2f2f2;
+    --texto: #0f0f0f;
+    --texto-suave: #606060;
+    --borda: #e5e5e5;
+    --vermelho: #ff0000;
+    --azul: #065fd4;
+    --verde: #1e8e3e;
+    --amarelo: #b06000;
+    --topo-altura: 56px;
+    --menu-largura: 240px;
+    --menu-mini: 72px;
+}
+
+/* modo escuro automático (se o celular/computador estiver no escuro) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo: #0f0f0f;
+        --fundo-2: #272727;
+        --texto: #f1f1f1;
+        --texto-suave: #aaaaaa;
+        --borda: #303030;
+        --azul: #3ea6ff;
+        --verde: #4cd37b;
+        --amarelo: #ffb74d;
+    }
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+a {
+    color: var(--azul);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 { font-size: 24px; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+p  { margin: 0 0 10px; }
+img { max-width: 100%; }
+
+.texto-suave { color: var(--texto-suave); }
+.centro { text-align: center; }
+
+/* ---------- Cabeçalho (topo) ---------- */
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topo-altura);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--fundo);
+    z-index: 100;
+}
+
+.topo-esquerda,
+.topo-direita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.botao-menu {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--texto);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.botao-menu:hover { background: var(--fundo-2); }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--texto);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo:hover { text-decoration: none; }
+
+/* barra de pesquisa no meio, como no YouTube */
+.busca {
+    flex: 0 1 600px;
+    display: flex;
+    min-width: 0;
+}
+
+.busca input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--borda);
+    border-radius: 20px 0 0 20px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.busca input:focus { outline: 2px solid var(--azul); outline-offset: -2px; }
+
+.busca button {
+    width: 64px;
+    height: 40px;
+    border: 1px solid var(--borda);
+    border-left: 0;
+    border-radius: 0 20px 20px 0;
+    background: var(--fundo-2);
+    cursor: pointer;
+}
+
+.botao-criar,
+.botao-entrar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: var(--fundo-2);
+    color: var(--texto);
+    font-weight: 500;
+}
+
+.botao-entrar {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--azul);
+}
+
+.botao-criar:hover,
+.botao-entrar:hover { text-decoration: none; opacity: 0.85; }
+
+.avatar-topo,
+.avatar-grande,
+.avatar-pequeno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #8e24aa;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.avatar-topo { width: 32px; height: 32px; }
+.avatar-topo:hover { text-decoration: none; }
+.avatar-grande { width: 72px; height: 72px; font-size: 32px; flex-shrink: 0; }
+.avatar-pequeno { width: 32px; height: 32px; flex-shrink: 0; }
+
+/* ---------- Menu lateral ---------- */
+.menu-lateral {
+    position: fixed;
+    top: var(--topo-altura);
+    left: 0;
+    bottom: 0;
+    width: var(--menu-largura);
+    padding: 12px;
+    overflow-y: auto;
+    background: var(--fundo);
+    z-index: 90;
+}
+
+.menu-lateral form { margin: 0; }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-item:hover { background: var(--fundo-2); text-decoration: none; }
+.menu-item.ativo { background: var(--fundo-2); font-weight: 600; }
+.menu-icone { font-size: 20px; width: 24px; text-align: center; }
+
+.menu-linha {
+    margin: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--borda);
+}
+
+/* menu pequeno: só os ícones, com o texto embaixo (como no YouTube) */
+body.menu-mini .menu-lateral { width: var(--menu-mini); padding: 4px; }
+body.menu-mini .menu-item { flex-direction: column; gap: 4px; padding: 14px 0 12px; }
+body.menu-mini .menu-texto { font-size: 10px; }
+body.menu-mini .menu-linha { display: none; }
+
+/* menu aberto por cima da página (tablet e celular) */
+body.menu-aberto .menu-lateral {
+    width: var(--menu-largura);
+    padding: 12px;
+    transform: none;
+    z-index: 300;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+body.menu-aberto .menu-item { flex-direction: row; gap: 20px; padding: 10px 12px; }
+body.menu-aberto .menu-texto { font-size: 15px; }
+body.menu-aberto .menu-linha { display: block; }
+
+.fundo-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+}
+
+body.menu-aberto .fundo-menu { display: block; }
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+    margin-left: var(--menu-largura);
+    padding: calc(var(--topo-altura) + 16px) 24px 40px;
+}
+
+body.menu-mini .conteudo { margin-left: var(--menu-mini); }
+
+/* ---------- Avisos ---------- */
+.aviso {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    transition: opacity 0.5s;
+}
+
+.aviso p { margin: 0 0 4px; }
+.aviso p:last-child { margin: 0; }
+.aviso-sucesso { background: rgba(30, 142, 62, 0.12); border-color: var(--verde); }
+.aviso-erro { background: rgba(255, 0, 0, 0.1); border-color: var(--vermelho); }
+
+/* ---------- Abas de esporte (chips) ---------- */
+.abas {
+    display: flex;
+    gap: 12px;
+    padding: 4px 0 12px;
+    overflow-x: auto;
+    position: sticky;
+    top: var(--topo-altura);
+    background: var(--fundo);
+    z-index: 50;
+    scrollbar-width: none;
+}
+
+.abas::-webkit-scrollbar { display: none; }
+
+.aba {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: var(--fundo-2);
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.aba:hover { text-decoration: none; opacity: 0.8; }
+.aba.ativo { background: var(--texto); color: var(--fundo); }
+
+/* ---------- Filtros ---------- */
+.filtros {
+    margin-bottom: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 10px 16px;
+}
+
+.filtros summary { cursor: pointer; font-weight: 500; }
+.filtros form { margin-top: 12px; }
+
+.filtros-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.filtros-botoes { display: flex; gap: 8px; margin-top: 4px; }
+
+.filtro-data {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.cabecalho-pagina h1 { margin: 0; }
+
+/* ---------- Grade de cartões ---------- */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px 16px;
+}
+
+.cartao {
+    display: block;
+    color: var(--texto);
+}
+
+.cartao:hover { text-decoration: none; }
+
+.cartao-capa {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-radius 0.2s;
+}
+
+.cartao:hover .cartao-capa { border-radius: 0; }
+.cartao-capa img { width: 100%; height: 100%; object-fit: cover; }
+.cartao-emoji { font-size: 64px; }
+
+.selo {
+    position: absolute;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.selo-horas { right: 8px; bottom: 8px; }
+.selo-acesso { left: 8px; top: 8px; }
+
+.cartao-info {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cartao-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--fundo-2);
+}
+
+.cartao-texto { flex: 1; min-width: 0; }
+
+.cartao-titulo {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cartao-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* cores de cada esporte (fundo dos cartões sem foto) */
+.esp-basquete { background: linear-gradient(135deg, #ff9d4d, #c2410c); }
+.esp-volei    { background: linear-gradient(135deg, #fcd34d, #d97706); }
+.esp-bola     { background: linear-gradient(135deg, #34d399, #047857); }
+.esp-tenis    { background: linear-gradient(135deg, #bef264, #4d7c0f); }
+.esp-outro    { background: linear-gradient(135deg, #94a3b8, #475569); }
+
+/* barra de vagas dos jogos */
+.barra {
+    height: 6px;
+    margin: 6px 0 4px;
+    border-radius: 3px;
+    background: var(--fundo-2);
+    overflow: hidden;
+}
+
+.barra-cheia { height: 100%; background: var(--vermelho); }
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--texto);
+    color: var(--fundo);
+    font: inherit;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn:hover { text-decoration: none; opacity: 0.85; }
+.btn-claro { background: var(--fundo-2); color: var(--texto); }
+.btn-perigo { background: var(--vermelho); color: #ffffff; }
+.btn-pequeno { padding: 5px 12px; font-size: 13px; }
+.btn-largo { display: block; width: 100%; margin-top: 10px; }
+
+/* ---------- Formulários ---------- */
+.caixa-form {
+    max-width: 440px;
+    margin: 16px auto;
+}
+
+.caixa-form.caixa-larga { max-width: 620px; }
+
+.campo { margin-bottom: 14px; }
+
+.campo label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="time"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--azul);
+    outline-offset: -1px;
+}
+
+.foto-atual {
+    display: block;
+    max-width: 240px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+/* ---------- Página de detalhe (quadra e jogo) ---------- */
+.pagina-detalhe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
+    align-items: start;
+}
+
+.hero {
+    aspect-ratio: 16 / 9;
+    max-height: 460px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero-emoji { font-size: 110px; }
+.titulo-detalhe { margin: 14px 0 8px; font-size: 22px; }
+
+.chips-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.chip-info {
+    padding: 5px 12px;
+    border-radius: 16px;
+    background: var(--fundo-2);
+    font-size: 14px;
+}
+
+.acoes-dono {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.acoes-dono form { margin: 0; }
+
+.caixa-descricao {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--fundo-2);
+}
+
+.caixa-descricao p:last-child { margin-bottom: 0; }
+
+.coluna-lateral { display: flex; flex-direction: column; gap: 16px; }
+
+.painel {
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.item-lista {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto);
+}
+
+.item-lista:last-of-type { border-bottom: 0; }
+.item-lista:hover { text-decoration: none; background: var(--fundo-2); }
+.item-lista strong { display: block; }
+.item-lista span { font-size: 13px; }
+
+/* status (Livre, Reservado, Aberto...) */
+.status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-verde { background: rgba(30, 142, 62, 0.15); color: var(--verde); }
+.status-amarelo { background: rgba(255, 170, 0, 0.18); color: var(--amarelo); }
+.status-vermelho { background: rgba(255, 0, 0, 0.12); color: var(--vermelho); }
+
+/* agenda */
+.agenda-dia {
+    margin: 14px 0 6px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.slot-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.slot-acoes { display: flex; gap: 6px; }
+.slot-acoes form { margin: 0; }
+.form-linha { display: flex; gap: 6px; }
+.form-linha select { width: auto; padding: 4px 8px; font-size: 13px; }
+.form-agenda { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--borda); }
+
+/* lista de participantes */
+.pessoa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+/* perfil */
+.perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.perfil-topo h1 { margin: 0; }
+
+/* tela vazia */
+.vazio {
+    max-width: 420px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.vazio-emoji { font-size: 56px; margin-bottom: 8px; }
+
+/* ---------- Menu de baixo (só no celular) ---------- */
+.menu-baixo {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    background: var(--fundo);
+    border-top: 1px solid var(--borda);
+    z-index: 100;
+}
+
+.menu-baixo-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--texto);
+    font-size: 18px;
+}
+
+.menu-baixo-item small { font-size: 10px; }
+.menu-baixo-item:hover { text-decoration: none; }
+.menu-baixo-item.ativo { font-weight: 700; }
+
+/* ==========================================
+   Responsivo
+   ========================================== */
+
+/* tablet: o detalhe vira uma coluna só */
+@media (max-width: 1000px) {
+    .pagina-detalhe { grid-template-columns: 1fr; }
+}
+
+/* celular */
+@media (max-width: 599px) {
+    .topo { padding: 0 8px; gap: 6px; }
+    .logo span { display: none; }
+    .busca input { padding: 0 12px; }
+    .busca button { width: 48px; }
+    .botao-criar span,
+    .botao-entrar span { display: none; }
+    .botao-criar,
+    .botao-entrar { padding: 0 10px; }
+
+    /* menu lateral escondido; abre pelo botão ☰ */
+    .menu-lateral { transform: translateX(-100%); transition: transform 0.2s; }
+    .conteudo,
+    body.menu-mini .conteudo { margin-left: 0; padding: calc(var(--topo-altura) + 12px) 12px 80px; }
+
+    .menu-baixo { display: flex; }
+
+    .grade { grid-template-columns: 1fr; gap: 24px; }
+    .cartao-capa { border-radius: 0; margin: 0 -12px; }
+    .cartao:hover .cartao-capa { border-radius: 0; }
+    .campo-duplo { grid-template-columns: 1fr; gap: 0; }
+    .hero { border-radius: 0; }
+    .hero-emoji { font-size: 80px; }
+    .cabecalho-pagina { flex-wrap: wrap; }
+}
