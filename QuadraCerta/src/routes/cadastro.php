@@ -1,6 +1,6 @@
 <?php
 // ==========================================
-// Rian - Parte 4: Cadastro de usuário
+// Rian
 // Recebe o formulário de public/cadastro.php,
 // valida os campos e grava o usuário no banco.
 // ==========================================
