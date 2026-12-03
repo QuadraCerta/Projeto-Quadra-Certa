@@ -1,6 +1,6 @@
 <?php
 // ==========================================
-// Rian - Parte 5: Login e logout
+// Rian.
 // Recebe os formulários de entrar e sair.
 // O campo escondido "acao" diz qual dos dois é.
 // ==========================================
