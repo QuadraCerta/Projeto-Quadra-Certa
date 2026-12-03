@@ -5,6 +5,8 @@
 // editar e excluir (Parte 8) quadra.
 // O campo escondido "acao" diz qual deles é.
 // ==========================================
+require_once __DIR__ . '/../middlewares/auth.php';  // Parte 6 (Rian)
+exigirLogin();                                       // Parte 6 (Rian)
 require_once __DIR__ . '/../controllers/quadra.php';
 
 $acao = $_POST['acao'] ?? '';
