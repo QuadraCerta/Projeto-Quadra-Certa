@@ -1,6 +1,6 @@
 <?php
 // ==========================================
-// Rian - Parte 6: Perfil
+// Rian.
 // Recebe o formulário de edição de public/perfil.php.
 // Só quem está logado pode mexer no próprio perfil.
 // ==========================================
